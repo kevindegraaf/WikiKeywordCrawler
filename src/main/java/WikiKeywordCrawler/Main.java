@@ -9,18 +9,18 @@ public class Main {
         KeywordCounter kc = new KeywordCounter();
         StopwordFilter sf = new StopwordFilter();
 
-        var kaas = pf.getUrl();
-        var pinda = pf.getArticleElement(kaas);
-        par.removeNoise(pinda);
-        var text1 = par.getParagraphs(pinda);
-        var split = kc.splitString(text1);
+        var url = pf.getUrl();
+        var article = pf.getArticleElement(url);
+
+        par.removeNoise(article);
+
+        var articleString = par.getArticleAsString(article);
+        var split = kc.splitString(articleString);
         var normalized = kc.normalizeWords(split);
         var filtered = sf.filter(normalized);
         var counted = kc.countWords(filtered);
-        var top = kc.getTopTenKeywords(counted);
+        var top = kc.getTopKeywords(counted);
 
         kc.outputTopKeywords(top);
     }
 }
-
-//System.out.println()

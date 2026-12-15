@@ -19,12 +19,8 @@ public class PageFetcher {
     }
 
     public String getUrl() {
-
         Scanner scanner = new Scanner(System.in);
-        String s = scanner.nextLine();
 
-        System.out.println("User requested the following url: " + s);
-
-        return s;
+        return scanner.nextLine();
     }
 }

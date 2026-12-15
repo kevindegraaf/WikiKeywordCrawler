@@ -16,9 +16,9 @@ public class KeywordCounter {
     public List<String> normalizeWords(String[] words) {
         List<String> normalizedWords = new java.util.ArrayList<>(List.of());
         for (var word : words) {
-            var lcs = word.toLowerCase();
-            var rps = lcs.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
-            normalizedWords.add(rps);
+            var lower = word.toLowerCase();
+            var cleaned = lower.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
+            normalizedWords.add(cleaned);
         }
 
         return normalizedWords;
@@ -38,21 +38,20 @@ public class KeywordCounter {
         return wordCounts;
     }
 
-    public List<Map.Entry<String, Integer>> getTopTenKeywords(Map<String, Integer> wordCounts) {
-        var dingen = wordCounts.entrySet();
-        var arrayDingen = new ArrayList<>(dingen);
-        arrayDingen.sort(Map.Entry.comparingByValue(Comparator.reverseOrder()));
+    public List<Map.Entry<String, Integer>> getTopKeywords(Map<String, Integer> wordCounts) {
+        var entries = wordCounts.entrySet();
+        var listEntries = new ArrayList<>(entries);
+        listEntries.sort(Map.Entry.comparingByValue(Comparator.reverseOrder()));
 
-        return arrayDingen.stream().limit(10).collect(Collectors.toList());
+        return listEntries.stream().limit(10).collect(Collectors.toList());
     }
 
     public void outputTopKeywords(List<Map.Entry<String, Integer>> topKeywords) {
-        var i = 1;
-
         System.out.printf("Top %d keywords for the given URL: %n", topKeywords.size());
-        for (var entry : topKeywords) {
+
+        for(int i = 1; i < topKeywords.size() - 1; i++) {
+            Map.Entry<String, Integer> entry = topKeywords.get(i);
             System.out.printf("%d. keyword: %s, frequency: %d %n",i, entry.getKey(), entry.getValue());
-            i +=1;
         }
     }
 }

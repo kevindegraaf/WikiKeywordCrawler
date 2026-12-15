@@ -12,7 +12,7 @@ public class Parser {
         content.select(".infobox, .sidebar, .navbox, .metadata, .mw-editsection, .reference, .mw-references-wrap, .reflist, .toc, .thumb, table, style, script").remove();
     }
 
-    public String getParagraphs(Element elements) {
+    public String getArticleAsString(Element elements) {
         StringBuilder sb = new StringBuilder();
 
         for(var p : elements.select("p, li")) {
