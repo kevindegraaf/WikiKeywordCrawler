@@ -45,4 +45,14 @@ public class KeywordCounter {
 
         return arrayDingen.stream().limit(10).collect(Collectors.toList());
     }
+
+    public void outputTopKeywords(List<Map.Entry<String, Integer>> topKeywords) {
+        var i = 1;
+
+        System.out.printf("Top %d keywords for the given URL: %n", topKeywords.size());
+        for (var entry : topKeywords) {
+            System.out.printf("%d. keyword: %s, frequency: %d %n",i, entry.getKey(), entry.getValue());
+            i +=1;
+        }
+    }
 }

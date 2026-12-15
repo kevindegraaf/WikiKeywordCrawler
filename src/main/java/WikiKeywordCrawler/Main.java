@@ -7,6 +7,7 @@ public class Main {
         PageFetcher pf = new PageFetcher();
         Parser par = new Parser();
         KeywordCounter kc = new KeywordCounter();
+        StopwordFilter sf = new StopwordFilter();
 
         var kaas = pf.getUrl();
         var pinda = pf.getArticleElement(kaas);
@@ -14,8 +15,11 @@ public class Main {
         var text1 = par.getParagraphs(pinda);
         var split = kc.splitString(text1);
         var normalized = kc.normalizeWords(split);
+        var filtered = sf.filter(normalized);
+        var counted = kc.countWords(filtered);
+        var top = kc.getTopTenKeywords(counted);
 
-        System.out.println(kc.getTopTenKeywords(kc.countWords(normalized)));
+        kc.outputTopKeywords(top);
     }
 }
 
