@@ -2,7 +2,6 @@ package wikiKeywordCrawler.app;
 
 import wikiKeywordCrawler.config.CrawlSettings;
 import wikiKeywordCrawler.config.SettingsReader;
-import wikiKeywordCrawler.crawl.CrawlResult;
 import wikiKeywordCrawler.crawl.Crawler;
 import wikiKeywordCrawler.keyword.KeywordCounter;
 import wikiKeywordCrawler.output.ResultPrinter;

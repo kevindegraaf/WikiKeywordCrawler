@@ -6,10 +6,10 @@ import java.util.Scanner;
 public class SettingsReader {
     private final Scanner scanner;
 
-    private static final int DEFAULT_MAX_DEPTH = 0;
+    private static final int DEFAULT_MAX_DEPTH = 1;
     private static final int DEFAULT_MAX_PAGES = 1;
-    private static final int DEFAULT_MAX_LINKS = 0;
-    private static final Duration DEFAULT_MAX_DURATION = Duration.ofMinutes(1);
+    private static final int DEFAULT_MAX_LINKS = 10;
+    private static final int DEFAULT_MAX_DURATION = 60;
 
 
     public SettingsReader(Scanner scanner) {
@@ -17,13 +17,29 @@ public class SettingsReader {
     }
 
     public CrawlSettings read() {
-        System.out.println("Starting URL: ");
+        String url = ask("Starting URL");
+        int depth = askInt("Max depth", DEFAULT_MAX_DEPTH);
+        int pages = askInt("Max pages", DEFAULT_MAX_PAGES);
+        int links = askInt("Max links per page", DEFAULT_MAX_LINKS);
+        int seconds = askInt("Time limit (seconds)", DEFAULT_MAX_DURATION);
 
-        String url = scanner.nextLine();
-        CrawlSettings settings = new CrawlSettings(url, DEFAULT_MAX_DEPTH, DEFAULT_MAX_PAGES, DEFAULT_MAX_LINKS, DEFAULT_MAX_DURATION);
+        CrawlSettings settings = new CrawlSettings(url, depth, pages, links, Duration.ofSeconds(seconds));
         validate(settings);
 
         return settings;
+    }
+
+    private String ask(String question) {
+        System.out.print(question + ": ");
+        return scanner.nextLine().trim();
+    }
+
+    private int askInt(String question, int defaultValue) {
+        String answer = ask(question + " [" + defaultValue + "]");
+        if (answer.isBlank()) {
+            return defaultValue;
+        }
+        return Integer.parseInt(answer);
     }
 
     // TODO: implement validation
