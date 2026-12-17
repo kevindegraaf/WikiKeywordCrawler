@@ -4,6 +4,8 @@ import java.util.List;
 
 public class Tokenizer {
 
+    private static final int MIN_WORD_LENGTH = 2;
+
     public String[] splitString(String s) {
         var ts = s.trim();
         return ts.split(" ");
@@ -13,9 +15,11 @@ public class Tokenizer {
         List<String> normalizedWords = new java.util.ArrayList<>(List.of());
         for (var word : words) {
             var lower = word.toLowerCase();
-            var trimmed = lower.trim();
-            var cleaned = trimmed.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
-            normalizedWords.add(cleaned);
+            var cleaned = lower.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
+
+            if (cleaned.length() > MIN_WORD_LENGTH) {
+                normalizedWords.add(cleaned);
+            }
         }
 
         return normalizedWords;
