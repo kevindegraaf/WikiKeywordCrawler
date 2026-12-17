@@ -11,11 +11,9 @@ public class UrlRules {
         return !title.isEmpty() && !title.contains(":") && !title.contains("?");
     }
 
-    //TODO: expand normalizing for query strings, redlinks, old versions and special pages
     public String normalize(String url)
     {
         String trimmed = url.trim();
-
         return trimmed.replaceAll("#.*$", "");
     }
 }

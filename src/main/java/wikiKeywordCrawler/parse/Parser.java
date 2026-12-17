@@ -14,16 +14,11 @@ public class Parser {
             return;
         }
 
-        content.select(".infobox, .sidebar, .navbox, .metadata, .mw-editsection, .reference, .mw-references-wrap, .reflist, .toc, .thumb, style, script").remove();
+        content.select(".navbox, .infobox, .sidebar, .metadata, .toc, .thumb, .mw-editsection, "
+                + ".reference, .reflist, .mw-references-wrap, .hatnote, style, script, sup, figcaption").remove();
     }
 
-    public String getArticleAsString(Element elements) {
-        StringBuilder sb = new StringBuilder();
-
-        for(var p : elements.select("p, li")) {
-            sb.append(p.text()).append(" ");
-        }
-
-        return sb.toString();
+    public String getArticleAsString(Element article) {
+        return article.text();
     }
 }

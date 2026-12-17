@@ -29,7 +29,7 @@ public class LinkExtractor {
             if (urls.size() >= maxLinks) {
                 break;
             }
-            String url = rules.normalize(link.attr("abs:href"));
+            String url = rules.normalize(link.attr("href"));
             if (rules.isCrawlable(url)) {
                 urls.add(url);
             }

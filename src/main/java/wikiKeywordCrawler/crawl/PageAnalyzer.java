@@ -21,6 +21,7 @@ public class PageAnalyzer implements PageHandler {
     private final KeywordCounter counter;
 
     private static final Logger LOG = Logger.getLogger(PageAnalyzer.class.getName());
+    private static final int KEYWORD_PER_PAGE = 10;
 
     public PageAnalyzer(Parser parser, Tokenizer tokenizer,
                         StopwordFilter stopwords, KeywordCounter counter) {
@@ -47,6 +48,6 @@ public class PageAnalyzer implements PageHandler {
         List<String> filtered = stopwords.filter(normalized);
         Map<String, Integer> counted = counter.count(filtered);
 
-        return Optional.of(new PageResult(url, counter.top(counted, 10)));
+        return Optional.of(new PageResult(url, counter.top(counted, KEYWORD_PER_PAGE)));
     }
 }
