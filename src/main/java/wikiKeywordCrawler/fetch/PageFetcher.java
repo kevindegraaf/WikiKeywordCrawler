@@ -16,6 +16,7 @@ public class PageFetcher implements PageSource {
     @Override
     public Optional<Document> fetch(String url) {
         pause();
+
         try {
             return Optional.of(Jsoup.connect(url)
                     .userAgent("DikkeWikiScraper/1.0 (testemail@test.nl)")

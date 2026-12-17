@@ -25,7 +25,7 @@ public class Crawler {
         this.handler = handler;
     }
 
-    //TODO: shorten this function
+    //TODO: extract logic to shorten this function
     public CrawlResult crawl(CrawlSettings settings) {
         Instant startedAt = Instant.now();
 
