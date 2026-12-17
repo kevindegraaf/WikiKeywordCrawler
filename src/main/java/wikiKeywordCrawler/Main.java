@@ -19,9 +19,10 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         var counter  = new KeywordCounter();
+        var parser = new Parser();
         var stopwords = new StopwordFilter(new StopwordLoader().load("/Stopwords.txt"));
-        var analyzer = new PageAnalyzer(new Parser(), new Tokenizer(), stopwords, counter);
-        var crawler  = new Crawler(new PageFetcher(), new LinkExtractor(new UrlRules()), analyzer);
+        var analyzer = new PageAnalyzer(parser, new Tokenizer(), stopwords, counter);
+        var crawler  = new Crawler(new PageFetcher(), new LinkExtractor(new UrlRules(), parser), analyzer);
 
         new KeywordApp(new SettingsReader(new Scanner(System.in)),
                 crawler, counter, new ResultPrinter()).start();
