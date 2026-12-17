@@ -7,13 +7,15 @@ import wikiKeywordCrawler.crawl.PageAnalyzer;
 import wikiKeywordCrawler.crawl.UrlRules;
 import wikiKeywordCrawler.fetch.PageFetcher;
 import wikiKeywordCrawler.keyword.KeywordCounter;
-import wikiKeywordCrawler.output.ResultPrinter;
+import wikiKeywordCrawler.output.ResultFormatter;
+import wikiKeywordCrawler.output.ResultWriter;
 import wikiKeywordCrawler.parse.LinkExtractor;
 import wikiKeywordCrawler.parse.Parser;
 import wikiKeywordCrawler.text.StopwordFilter;
 import wikiKeywordCrawler.text.StopwordLoader;
 import wikiKeywordCrawler.text.Tokenizer;
 
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class Main {
@@ -25,6 +27,6 @@ public class Main {
         var crawler  = new Crawler(new PageFetcher(), new LinkExtractor(new UrlRules(), parser), analyzer);
 
         new KeywordApp(new SettingsReader(new Scanner(System.in)),
-                crawler, new ResultPrinter()).start();
+                crawler, new ResultFormatter(), new ResultWriter(Path.of("crawlResults"))).start();
     }
 }

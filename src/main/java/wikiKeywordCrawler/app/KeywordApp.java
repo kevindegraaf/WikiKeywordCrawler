@@ -4,25 +4,29 @@ import wikiKeywordCrawler.config.CrawlSettings;
 import wikiKeywordCrawler.config.SettingsReader;
 import wikiKeywordCrawler.crawl.CrawlResult;
 import wikiKeywordCrawler.crawl.Crawler;
-import wikiKeywordCrawler.keyword.KeywordCounter;
-import wikiKeywordCrawler.output.ResultPrinter;
+import wikiKeywordCrawler.output.ResultFormatter;
+import wikiKeywordCrawler.output.ResultWriter;
 
 public class KeywordApp {
     private final SettingsReader settingsReader;
     private final Crawler crawler;
-    private final ResultPrinter printer;
+    private final ResultFormatter formatter;
+    private final ResultWriter writer;
 
     public KeywordApp(SettingsReader settingsReader, Crawler crawler,
-                      ResultPrinter printer) {
+                      ResultFormatter printer, ResultWriter writer) {
         this.settingsReader = settingsReader;
         this.crawler = crawler;
-        this.printer = printer;
+        this.formatter = printer;
+        this.writer = writer;
     }
 
     public void start() {
         CrawlSettings settings = settingsReader.read();
         CrawlResult result = crawler.crawl(settings);
 
-        printer.print(result);
+        String formattedResult = formatter.format(result);
+        System.out.print(formattedResult);
+        writer.write(formattedResult).ifPresent(path -> System.out.println("Saved to " + path));
     }
 }
