@@ -9,6 +9,9 @@ import wikiKeywordCrawler.text.Tokenizer;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class PageAnalyzer implements PageHandler {
 
@@ -16,6 +19,8 @@ public class PageAnalyzer implements PageHandler {
     private final Tokenizer tokenizer;
     private final StopwordFilter stopwords;
     private final KeywordCounter counter;
+
+    private static final Logger LOG = Logger.getLogger(PageAnalyzer.class.getName());
 
     public PageAnalyzer(Parser parser, Tokenizer tokenizer,
                         StopwordFilter stopwords, KeywordCounter counter) {
@@ -26,15 +31,22 @@ public class PageAnalyzer implements PageHandler {
     }
 
     @Override
-    public void handle(String url, Document page) {
+    public Optional<PageResult> handle(String url, Document page) {
         Element article = parser.selectArticle(page);
+
+        if (article == null) {
+            LOG.log(Level.WARNING, "Failed to get article for {0}", url);
+            return Optional.empty();
+        }
+
         parser.removeNoise(article);
 
         String articleString = parser.getArticleAsString(article);
         String[] split = tokenizer.splitString(articleString);
         List<String> normalized = tokenizer.normalizeWords(split);
         List<String> filtered = stopwords.filter(normalized);
+        Map<String, Integer> counted = counter.count(filtered);
 
-        counter.add(filtered);
+        return Optional.of(new PageResult(url, counter.top(counted, 10)));
     }
 }

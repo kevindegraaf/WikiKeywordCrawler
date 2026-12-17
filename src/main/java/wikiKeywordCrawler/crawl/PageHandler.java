@@ -2,6 +2,8 @@ package wikiKeywordCrawler.crawl;
 
 import org.jsoup.nodes.Document;
 
+import java.util.Optional;
+
 public interface PageHandler {
-    void handle(String url, Document page);
+    Optional<PageResult> handle(String url, Document page);
 }

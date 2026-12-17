@@ -13,7 +13,8 @@ public class Tokenizer {
         List<String> normalizedWords = new java.util.ArrayList<>(List.of());
         for (var word : words) {
             var lower = word.toLowerCase();
-            var cleaned = lower.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
+            var trimmed = lower.trim();
+            var cleaned = trimmed.replaceAll("^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}]+$", "");
             normalizedWords.add(cleaned);
         }
 

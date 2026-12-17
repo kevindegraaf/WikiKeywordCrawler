@@ -31,26 +31,23 @@ public class Crawler {
 
         Set<String> visited = new HashSet<>();
         Queue<QueueEntry> queue = new ArrayDeque<>();
+        List<PageResult> results = new ArrayList<>();
 
         int pagesHandled = 0;
         int depthReached = 0;
+        StopReason stopReason = null;
         boolean depthLimitHit = false;
 
         visited.add(settings.startUrl());
         queue.offer(new QueueEntry(settings.startUrl(), 0));
 
         while (!queue.isEmpty()) {
-            if (pagesHandled >= settings.maxPages()) {
-                return new CrawlResult(pagesHandled, depthReached, StopReason.MAX_PAGES,
-                        Duration.between(startedAt, Instant.now()));
-            }
-
-            if(Duration.between(startedAt, Instant.now()).compareTo(settings.timeLimit()) > 0) {
-                return new CrawlResult(pagesHandled, depthReached, StopReason.TIME_LIMIT,
-                        Duration.between(startedAt, Instant.now()));
-            }
-
             QueueEntry entry = queue.poll();
+
+            if (pagesHandled >= settings.maxPages()) { stopReason = StopReason.MAX_PAGES; break; }
+            if (Duration.between(startedAt, Instant.now()).compareTo(settings.timeLimit()) > 0) {
+                stopReason = StopReason.TIME_LIMIT; break;
+            }
 
             LOG.log(Level.INFO, "Visiting {0} (depth {1})", new Object[]{entry.url(), entry.depth()});
 
@@ -67,7 +64,7 @@ public class Crawler {
                 depthLimitHit = true;
             }
 
-            handler.handle(entry.url(), page);
+            handler.handle(entry.url(), page).ifPresent(results::add);
             pagesHandled++;
             depthReached = Math.max(depthReached, entry.depth());
 
@@ -78,7 +75,9 @@ public class Crawler {
             }
         }
 
-        StopReason reason = depthLimitHit ? StopReason.MAX_DEPTH : StopReason.QUEUE_EMPTY;
-        return new CrawlResult(pagesHandled, depthReached, reason, Duration.between(startedAt, Instant.now()));
+        if (stopReason == null) {
+            stopReason = depthLimitHit ? StopReason.MAX_DEPTH : StopReason.QUEUE_EMPTY;
+        }
+        return new CrawlResult(pagesHandled, depthReached, stopReason, Duration.between(startedAt, Instant.now()), results);
     }
 }

@@ -10,14 +10,12 @@ import wikiKeywordCrawler.output.ResultPrinter;
 public class KeywordApp {
     private final SettingsReader settingsReader;
     private final Crawler crawler;
-    private final KeywordCounter counter;
     private final ResultPrinter printer;
 
     public KeywordApp(SettingsReader settingsReader, Crawler crawler,
-                      KeywordCounter counter, ResultPrinter printer) {
+                      ResultPrinter printer) {
         this.settingsReader = settingsReader;
         this.crawler = crawler;
-        this.counter = counter;
         this.printer = printer;
     }
 
@@ -25,9 +23,6 @@ public class KeywordApp {
         CrawlSettings settings = settingsReader.read();
         CrawlResult result = crawler.crawl(settings);
 
-        System.out.println(result);
-
-        var top = counter.top(10);
-        printer.outputTopKeywords(top);
+        printer.print(result);
     }
 }

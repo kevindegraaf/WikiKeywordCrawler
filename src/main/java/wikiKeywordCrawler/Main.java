@@ -25,6 +25,6 @@ public class Main {
         var crawler  = new Crawler(new PageFetcher(), new LinkExtractor(new UrlRules(), parser), analyzer);
 
         new KeywordApp(new SettingsReader(new Scanner(System.in)),
-                crawler, counter, new ResultPrinter()).start();
+                crawler, new ResultPrinter()).start();
     }
 }
