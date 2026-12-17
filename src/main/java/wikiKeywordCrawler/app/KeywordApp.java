@@ -2,6 +2,7 @@ package wikiKeywordCrawler.app;
 
 import wikiKeywordCrawler.config.CrawlSettings;
 import wikiKeywordCrawler.config.SettingsReader;
+import wikiKeywordCrawler.crawl.CrawlResult;
 import wikiKeywordCrawler.crawl.Crawler;
 import wikiKeywordCrawler.keyword.KeywordCounter;
 import wikiKeywordCrawler.output.ResultPrinter;
@@ -22,7 +23,9 @@ public class KeywordApp {
 
     public void start() {
         CrawlSettings settings = settingsReader.read();
-        crawler.crawl(settings);
+        CrawlResult result = crawler.crawl(settings);
+
+        System.out.println(result);
 
         var top = counter.top(10);
         printer.outputTopKeywords(top);
