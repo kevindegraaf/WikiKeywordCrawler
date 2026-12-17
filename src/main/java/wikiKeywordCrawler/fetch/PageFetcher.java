@@ -20,6 +20,7 @@ public class PageFetcher implements PageSource {
         try {
             return Optional.of(Jsoup.connect(url)
                     .userAgent("DikkeWikiScraper/1.0 (testemail@test.nl)")
+                    .timeout(10_000)
                     .get());
 
         } catch (IOException e) {

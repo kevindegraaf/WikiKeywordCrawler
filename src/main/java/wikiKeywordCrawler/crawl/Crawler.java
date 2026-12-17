@@ -46,7 +46,8 @@ public class Crawler {
 
             if (pagesHandled >= settings.maxPages()) { stopReason = StopReason.MAX_PAGES; break; }
             if (Duration.between(startedAt, Instant.now()).compareTo(settings.timeLimit()) > 0) {
-                stopReason = StopReason.TIME_LIMIT; break;
+                stopReason = StopReason.TIME_LIMIT;
+                break;
             }
 
             LOG.log(Level.INFO, "Visiting {0} (depth {1})", new Object[]{entry.url(), entry.depth()});

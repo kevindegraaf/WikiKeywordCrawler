@@ -15,7 +15,7 @@ public class Parser {
         }
 
         content.select(".navbox, .infobox, .sidebar, .metadata, .toc, .thumb, .mw-editsection, "
-                + ".reference, .reflist, .mw-references-wrap, .hatnote, style, script, sup, figcaption").remove();
+                + ".reference, .reflist, .mw-references-wrap, .hatnote, .shortdescription, style, script, sup, figcaption").remove();
     }
 
     public String getArticleAsString(Element article) {
